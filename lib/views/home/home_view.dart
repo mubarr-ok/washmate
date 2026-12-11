@@ -12,7 +12,9 @@ import '../../viewmodels/notification_viewmodel.dart';
 import '../../viewmodels/promo_viewmodel.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.onBrowseLaundry});
+
+  final VoidCallback onBrowseLaundry;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -89,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'Hello 👋',
+                            'Welcome back',
                             style: TextStyle(
                                 color: AppColors.gray, fontSize: 13),
                           ),
@@ -157,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     setState(() => _searchQuery = value.toLowerCase());
                   },
                   decoration: InputDecoration(
-                    hintText: 'Search Laundry...',
+                    hintText: 'Search laundry or area',
                     hintStyle: const TextStyle(
                         color: AppColors.gray, fontSize: 14),
                     prefixIcon: const Icon(Icons.search,
@@ -229,32 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 const SizedBox(height: 28),
 
-                // ── Services ─────────────────────────────────────────────
-                const Text(
-                  'Services',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.darkGray1,
-                  ),
-                ),
-
-                const SizedBox(height: 14),
-
-                GridView.count(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  crossAxisCount: 4,
-                  crossAxisSpacing: 12,
-                  mainAxisSpacing: 12,
-                  children: [
-                    _serviceCard(
-                        Icons.local_laundry_service_outlined, 'Wash'),
-                    _serviceCard(Icons.iron_outlined, 'Iron'),
-                    _serviceCard(Icons.dry_cleaning_outlined, 'Dry Clean'),
-                    _serviceCard(Icons.flash_on_outlined, 'Express'),
-                  ],
-                ),
+                _browseLaundryCard(widget.onBrowseLaundry),
 
                 const SizedBox(height: 28),
 
@@ -263,7 +240,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     const Text(
-                      'Nearby Laundry',
+                      'Laundry partners',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -271,12 +248,20 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     TextButton(
-                      onPressed: () {},
-                      child: const Text(
-                        'See All',
-                        style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w600),
+                      onPressed: widget.onBrowseLaundry,
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'View all',
+                            style: TextStyle(
+                              color: AppColors.secondary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(width: 5),
+                          Icon(Icons.arrow_forward, size: 16),
+                        ],
                       ),
                     ),
                   ],
@@ -303,7 +288,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             .toList();
 
                     if (filtered.isEmpty) {
-                      return _buildEmptySearch();
+                      return _buildEmptySearch(
+                        hasQuery: _searchQuery.isNotEmpty,
+                      );
                     }
 
                     return ListView.builder(
@@ -333,11 +320,7 @@ class _HomeScreenState extends State<HomeScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 2),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.secondary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.secondary,
       ),
       child: Stack(
         children: [
@@ -409,11 +392,7 @@ class _HomeScreenState extends State<HomeScreen> {
       height: 160,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.secondary],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: AppColors.secondary,
       ),
       child: Stack(
         children: [
@@ -466,41 +445,61 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _serviceCard(IconData icon, String label) {
-    return GestureDetector(
-      onTap: () {},
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          boxShadow: const [
-            BoxShadow(
-                color: Colors.black12, blurRadius: 6, offset: Offset(0, 2)),
-          ],
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.lightBlue,
-                borderRadius: BorderRadius.circular(10),
+  Widget _browseLaundryCard(VoidCallback onTap) {
+    return Material(
+      color: AppColors.lightBlue,
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 12, 16),
+          child: Row(
+            children: [
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.local_laundry_service_outlined,
+                  color: AppColors.primary,
+                  size: 25,
+                ),
               ),
-              child: Icon(icon, color: AppColors.primary, size: 22),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w700,
-                color: AppColors.darkGray2,
+              const SizedBox(width: 13),
+              const Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Find your laundry',
+                      style: TextStyle(
+                        color: AppColors.darkGray1,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    SizedBox(height: 3),
+                    Text(
+                      'Compare local services and prices',
+                      style: TextStyle(
+                        color: AppColors.darkGray3,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-              textAlign: TextAlign.center,
-            ),
-          ],
+              const Icon(
+                Icons.arrow_forward,
+                color: AppColors.primary,
+                size: 20,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -656,17 +655,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildEmptySearch() {
+  Widget _buildEmptySearch({required bool hasQuery}) {
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 32),
         child: Column(
           children: [
-            const Icon(Icons.search_off,
-                size: 56, color: AppColors.gray),
+            Icon(
+              hasQuery
+                  ? Icons.search_off
+                  : Icons.local_laundry_service_outlined,
+              size: 42,
+              color: AppColors.gray,
+            ),
             const SizedBox(height: 12),
             Text(
-              'No laundry found for "$_searchQuery"',
+              hasQuery
+                  ? 'No laundry matches "${_searchController.text}".'
+                  : 'No laundry partners are available yet.',
               style: const TextStyle(
                   color: AppColors.gray, fontSize: 14),
               textAlign: TextAlign.center,

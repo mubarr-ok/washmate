@@ -1,17 +1,69 @@
-# washmate
+# WashMate
 
-A new Flutter project.
+WashMate adalah aplikasi Flutter untuk mencari layanan laundry, membuat pesanan penjemputan, dan memantau pesanan.
 
-## Getting Started
+## Fitur
 
-This project is a starting point for a Flutter application.
+- Daftar laundry dan pencarian berdasarkan nama atau alamat
+- Detail mitra, layanan, dan harga
+- Pemesanan laundry dengan jadwal dan lokasi penjemputan
+- Pembayaran dan riwayat pesanan
+- Promo, notifikasi, chat, dan profil pengguna
 
-A few resources to get you started if this is your first Flutter project:
+Data akun, mitra, pesanan, chat, dan promo terhubung ke Firebase. Fitur yang memerlukan data Firebase perlu konfigurasi proyek yang valid.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Teknologi
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- Flutter dan Dart
+- Firebase Authentication, Cloud Firestore, Firebase Messaging, dan Firebase Storage
+- Provider untuk state management
+- Google Maps dan Geolocator untuk lokasi
+
+## Menjalankan aplikasi
+
+Pastikan Flutter SDK sudah terpasang, lalu ambil dependensi:
+
+```sh
+flutter pub get
+```
+
+Konfigurasi Firebase untuk platform yang ingin dijalankan. Proyek menggunakan `lib/firebase_options.dart`; perbarui konfigurasi itu dengan FlutterFire CLI jika memakai proyek Firebase lain:
+
+```sh
+flutterfire configure
+```
+
+Kemudian jalankan aplikasi:
+
+```sh
+flutter run
+```
+
+Untuk menjalankan versi web:
+
+```sh
+flutter run -d chrome
+```
+
+Google Maps memerlukan konfigurasi API key pada platform terkait. Aktifkan juga Firebase Authentication, Firestore, Storage, dan Cloud Messaging sesuai fitur yang digunakan.
+
+## Struktur proyek
+
+```text
+lib/
+├── core/          # Tema, konstanta, utilitas, dan layanan inti
+├── models/        # Model data
+├── repositories/  # Akses data
+├── routes/        # Rute aplikasi
+├── viewmodels/    # State dan logika tampilan
+├── views/         # Layar aplikasi
+└── widgets/       # Komponen tampilan bersama
+assets/            # Gambar, ikon, dan font
+```
+
+## Perintah Flutter
+
+```sh
+flutter analyze
+flutter test
+```
