@@ -1,51 +1,73 @@
-# WashMate
+<div align="center">
+  <img src="assets/images/washmate_logo.jpeg" alt="Logo WashMate" width="132" />
+  <h1>WashMate</h1>
+  <p>Cari laundry, atur penjemputan, dan pantau pesanan dalam satu aplikasi.</p>
+  <p>
+    <a href="https://flutter.dev"><img src="https://img.shields.io/badge/Flutter-App-2491CB?logo=flutter&logoColor=white" alt="Flutter app" /></a>
+    <a href="https://firebase.google.com"><img src="https://img.shields.io/badge/Backend-Firebase-FFCA28?logo=firebase&logoColor=202124" alt="Firebase" /></a>
+  </p>
+</div>
 
-WashMate adalah aplikasi Flutter untuk mencari layanan laundry, membuat pesanan penjemputan, dan memantau pesanan.
+<p align="center">
+  <a href="#fitur">Fitur</a> ·
+  <a href="#teknologi">Teknologi</a> ·
+  <a href="#menjalankan-aplikasi">Menjalankan aplikasi</a> ·
+  <a href="#struktur-proyek">Struktur proyek</a>
+</p>
+
+---
 
 ## Fitur
 
-- Daftar laundry dan pencarian berdasarkan nama atau alamat
-- Detail mitra, layanan, dan harga
-- Pemesanan laundry dengan jadwal dan lokasi penjemputan
-- Pembayaran dan riwayat pesanan
-- Promo, notifikasi, chat, dan profil pengguna
+| Area | Yang bisa dilakukan |
+| --- | --- |
+| Laundry | Cari mitra berdasarkan nama atau alamat, lalu lihat layanan dan harga. |
+| Pemesanan | Pilih jadwal dan lokasi penjemputan, lalu lanjutkan ke pembayaran. |
+| Pesanan | Lihat riwayat dan pantau status pesanan. |
+| Akun | Gunakan autentikasi, chat, notifikasi, promo, dan profil. |
 
-Data akun, mitra, pesanan, chat, dan promo terhubung ke Firebase. Fitur yang memerlukan data Firebase perlu konfigurasi proyek yang valid.
+Data akun, mitra, pesanan, chat, dan promo menggunakan Firebase.
 
 ## Teknologi
 
 - Flutter dan Dart
-- Firebase Authentication, Cloud Firestore, Firebase Messaging, dan Firebase Storage
+- Firebase Authentication, Cloud Firestore, Firebase Storage, dan Firebase Messaging
 - Provider untuk state management
 - Google Maps dan Geolocator untuk lokasi
 
 ## Menjalankan aplikasi
 
-Pastikan Flutter SDK sudah terpasang, lalu ambil dependensi:
+### Persiapan
+
+- Pasang Flutter SDK dan siapkan emulator atau perangkat.
+- Siapkan proyek Firebase dengan Authentication, Firestore, Storage, dan Cloud Messaging.
+- Siapkan Google Maps API key yang dibatasi untuk platform dan API yang digunakan.
+
+### Instalasi
+
+Ambil dependensi:
 
 ```sh
 flutter pub get
 ```
 
-Konfigurasi Firebase untuk platform yang ingin dijalankan. Proyek menggunakan `lib/firebase_options.dart`; perbarui konfigurasi itu dengan FlutterFire CLI jika memakai proyek Firebase lain:
+Hubungkan aplikasi ke proyek Firebase milikmu. Perintah ini membuat konfigurasi untuk platform yang dipilih:
 
 ```sh
 flutterfire configure
 ```
 
-Kemudian jalankan aplikasi:
+Jalankan aplikasi di perangkat atau emulator:
 
 ```sh
 flutter run
 ```
 
-Untuk menjalankan versi web:
+Jalankan versi web di Chrome:
 
 ```sh
 flutter run -d chrome
 ```
-
-Google Maps memerlukan konfigurasi API key pada platform terkait. Aktifkan juga Firebase Authentication, Firestore, Storage, dan Cloud Messaging sesuai fitur yang digunakan.
 
 ## Struktur proyek
 
@@ -61,7 +83,7 @@ lib/
 assets/            # Gambar, ikon, dan font
 ```
 
-## Perintah Flutter
+## Pemeriksaan
 
 ```sh
 flutter analyze
