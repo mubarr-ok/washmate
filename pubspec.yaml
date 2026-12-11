@@ -1,0 +1,57 @@
+name: washmate
+description: "WashMate - Laundry App"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State Management
+  provider: ^6.1.2
+
+  # Firebase
+  firebase_core: ^3.8.0
+  firebase_auth: ^5.3.3
+  cloud_firestore: ^5.5.0
+  firebase_messaging: ^15.1.3
+  firebase_storage: ^12.3.3
+
+  # Maps & Location
+  google_maps_flutter: ^2.10.0
+  geolocator: ^13.0.2
+
+  # UI
+  flutter_rating_bar: ^4.0.1
+  smooth_page_indicator: ^1.2.0+3
+  cached_network_image: ^3.4.1
+  flutter_svg: ^2.0.10+1
+
+  # Utils
+  intl: ^0.20.1
+  shared_preferences: ^2.3.3
+  image_picker: ^1.1.2
+  google_fonts: ^6.2.1
+ 
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/icons/
+
+  fonts:
+    - family: TitanOne
+      fonts:
+        - asset: assets/fonts/TitanOne-Regular.ttf

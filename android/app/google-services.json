@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "974893989279",
+    "project_id": "washmate-gfuji",
+    "storage_bucket": "washmate-gfuji.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:974893989279:android:62dd544fe46811522511aa",
+        "android_client_info": {
+          "package_name": "com.example.washmate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD5RyqdHXZok1YXErc9LAx0h4U-hZsNYlg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
