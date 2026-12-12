@@ -12,7 +12,8 @@
   <a href="#fitur">Fitur</a> ·
   <a href="#teknologi">Teknologi</a> ·
   <a href="#menjalankan-aplikasi">Menjalankan aplikasi</a> ·
-  <a href="#struktur-proyek">Struktur proyek</a>
+  <a href="#struktur-proyek">Struktur proyek</a> ·
+  <a href="DESIGN.md">Design direction</a>
 </p>
 
 ---
